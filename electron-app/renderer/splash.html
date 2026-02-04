@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading Frappe ERPNext</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    
+    .splash-container {
+      text-align: center;
+      max-width: 500px;
+      padding: 40px;
+    }
+    
+    .logo {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 30px;
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      font-weight: bold;
+      box-shadow: 0 10px 40px rgba(79, 172, 254, 0.3);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 40px rgba(79, 172, 254, 0.3);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 15px 50px rgba(79, 172, 254, 0.5);
+      }
+    }
+    
+    h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+    
+    .subtitle {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 40px;
+    }
+    
+    .loader {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    
+    .loader-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+      border-radius: 2px;
+      animation: loading 2s ease-in-out infinite;
+    }
+    
+    @keyframes loading {
+      0% {
+        width: 0%;
+        margin-left: 0%;
+      }
+      50% {
+        width: 60%;
+        margin-left: 20%;
+      }
+      100% {
+        width: 0%;
+        margin-left: 100%;
+      }
+    }
+    
+    .status {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+      min-height: 20px;
+    }
+    
+    .services {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    
+    .service {
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .service.active {
+      background: rgba(79, 172, 254, 0.2);
+      border-color: rgba(79, 172, 254, 0.4);
+      color: #4facfe;
+    }
+  </style>
+</head>
+<body>
+  <div class="splash-container">
+    <div class="logo">F</div>
+    <h1>Frappe ERPNext Desktop</h1>
+    <p class="subtitle">Complete ERP Solution with POS & India Compliance</p>
+    
+    <div class="loader">
+      <div class="loader-bar"></div>
+    </div>
+    
+    <div class="status" id="status">Initializing services...</div>
+    
+    <div class="services">
+      <div class="service" id="mariadb-service">MariaDB</div>
+      <div class="service" id="redis-service">Redis</div>
+      <div class="service" id="frappe-service">Frappe</div>
+    </div>
+  </div>
+  
+  <script>
+    // Listen for service status updates
+    if (window.electronAPI) {
+      window.electronAPI.onServiceStatus((data) => {
+        const statusEl = document.getElementById('status');
+        const serviceEl = document.getElementById(`${data.service}-service`);
+        
+        if (data.status === 'starting') {
+          statusEl.textContent = `Starting ${data.service}...`;
+        } else if (data.status === 'running') {
+          statusEl.textContent = `${data.service} is ready`;
+          if (serviceEl) {
+            serviceEl.classList.add('active');
+          }
+        }
+      });
+      
+      window.electronAPI.onServiceError((data) => {
+        const statusEl = document.getElementById('status');
+        statusEl.textContent = `Error: ${data.message}`;
+        statusEl.style.color = '#ff6b6b';
+      });
+    }
+  </script>
+</body>
+</html>
