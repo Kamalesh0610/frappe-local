@@ -1,0 +1,61 @@
+MIT License
+
+Copyright (c) 2025 Frappe ERPNext Desktop
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+This software includes or integrates with the following components:
+
+1. Frappe Framework
+   - License: MIT License
+   - Copyright (c) Frappe Technologies Pvt. Ltd.
+   - https://github.com/frappe/frappe
+
+2. ERPNext
+   - License: GNU General Public License v3.0
+   - Copyright (c) Frappe Technologies Pvt. Ltd.
+   - https://github.com/frappe/erpnext
+
+3. POSNext
+   - Repository: https://github.com/BrainWise-DEV/POSNext
+   - Please refer to the repository for license information
+
+4. India Compliance
+   - License: GNU Affero General Public License v3.0
+   - Copyright (c) Resilient Tech
+   - https://github.com/resilient-tech/india-compliance
+
+5. Electron
+   - License: MIT License
+   - Copyright (c) OpenJS Foundation and contributors
+   - https://github.com/electron/electron
+
+6. MariaDB
+   - License: GNU General Public License v2.0
+   - Copyright (c) MariaDB Foundation
+   - https://mariadb.org/
+
+7. Redis
+   - License: BSD 3-Clause License
+   - Copyright (c) Redis Ltd.
+   - https://redis.io/
+
+Please refer to each component's license file for detailed terms and conditions.
